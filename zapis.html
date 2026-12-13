@@ -496,6 +496,7 @@ body{
     })
       .then(function () {
         go.disabled = false; go.textContent = "Записаться";
+        try { if (typeof ym === "function") ym(115060231, "reachGoal", "zapis_success"); } catch (e) {}
         done(email);
       })
       .catch(function (err) {

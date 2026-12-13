@@ -30,3 +30,16 @@
     });
   });
 })();
+
+/* Цели Яндекс Метрики: нажатия «Записаться» и переходы в мессенджеры */
+(function(){
+  function goal(name){ try{ if(typeof ym==='function') ym(115060231,'reachGoal',name); }catch(e){} }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(/#booking$|zapis\.html|planerka\.app\/psyhologburanova/.test(h)) goal('zapis_click');
+    else if(/t\.me\/|max\.ru\//.test(h)) goal('messenger_click');
+    else if(/b17\.ru|avito\.ru/.test(h)) goal('profile_click');
+  },true);
+})();
